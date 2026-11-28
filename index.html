@@ -927,10 +927,14 @@ function saveRecentlyPlayed(songId, player) {
   }
 }
 
+
+
 // Record a play in Supabase.
 async function recordSongPlay(song, player) {
+  // Save recently played song.
   saveRecentlyPlayed(song.id, player);
 
+  // Record the play in Supabase.
   const { error } = await supabaseClient.rpc(
     "increment_song_play_count",
     { p_song_id: song.id }
@@ -941,6 +945,8 @@ async function recordSongPlay(song, player) {
     return;
   }
 
+  // Update the local play count without rebuilding
+  // the audio player or removing it from the page.
   const currentSong = allApprovedSongs.find(
     item => item.id === song.id
   );
@@ -949,12 +955,9 @@ async function recordSongPlay(song, player) {
     currentSong.play_count =
       Number(currentSong.play_count || 0) + 1;
   }
-
-  displayPopularSongs();
-  displayFeaturedSongs();
-  await loadTopArtists();
 }
 
+  
 // Display recently played songs.
 function displayRecentlyPlayed() {
   const container = document.getElementById("recently-played-list");
