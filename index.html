@@ -957,8 +957,9 @@ async function recordSongPlay(song, player) {
   }
 }
 
-  
-// Display recently played songs.
+
+
+// Display the 10 most recently played songs.
 function displayRecentlyPlayed() {
   const container = document.getElementById("recently-played-list");
   if (!container) return;
@@ -969,7 +970,10 @@ function displayRecentlyPlayed() {
     );
 
     const recentSongs = history
-      .map(id => allApprovedSongs.find(song => song.id === id))
+      .slice(0, 10)
+      .map(id =>
+        allApprovedSongs.find(song => song.id === id)
+      )
       .filter(song => song && song.signedUrl);
 
     renderSongCards(
@@ -977,11 +981,14 @@ function displayRecentlyPlayed() {
       recentSongs,
       "Your recently played songs will appear here."
     );
+
   } catch (error) {
     console.error("Could not load listening history:", error);
     container.textContent = "Recently played songs are unavailable.";
   }
 }
+
+  
 
 // Display the 10 most played approved songs.
 function displayPopularSongs() {
