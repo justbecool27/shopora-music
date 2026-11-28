@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +8,11 @@
   <title>Shopora Music | Discover Your Sound</title>
 
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: Arial, sans-serif;
@@ -15,6 +20,7 @@
       color: white;
       line-height: 1.6;
     }
+
     header {
       padding: 18px 6%;
       display: flex;
@@ -24,6 +30,10 @@
       border-bottom: 1px solid #302743;
       flex-wrap: wrap;
       gap: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 15px rgba(0,0,0,.25);
     }
 
     .logo {
@@ -32,15 +42,25 @@
       color: #f4c75e;
     }
 
-    nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
     nav a {
       color: white;
       text-decoration: none;
       font-size: 14px;
+      padding: 8px 10px;
+      border-radius: 8px;
     }
 
-    nav a:hover { color: #f4c75e; }
+    nav a:hover {
+      color: #f4c75e;
+      background: #352a48;
+    }
+
     .hero {
       padding: 75px 6%;
       text-align: center;
@@ -53,7 +73,9 @@
       margin-bottom: 18px;
     }
 
-    .hero h1 span { color: #f4c75e; }
+    .hero h1 span {
+      color: #f4c75e;
+    }
 
     .hero p {
       color: #c9c3d5;
@@ -66,15 +88,20 @@
       margin: auto;
       gap: 8px;
     }
-    .search input {
-      flex: 1;
-      min-width: 0;
+
+    .search input,
+    .search-box input {
       padding: 15px;
       border-radius: 9px;
       border: 1px solid #514267;
       background: #211a30;
       color: white;
       font-size: 15px;
+    }
+
+    .search input {
+      flex: 1;
+      min-width: 0;
     }
 
     button, .button {
@@ -87,86 +114,17 @@
       cursor: pointer;
       text-decoration: none;
       display: inline-block;
+      min-height: 44px;
+      touch-action: manipulation;
     }
 
-    .section { padding: 45px 6%; }
+    .section {
+      padding: 45px 6%;
+    }
+
     .section h2 {
       font-size: 25px;
       margin-bottom: 20px;
-    }
-
-    .categories {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 14px;
-    }
-
-    .category {
-      background: #211a30;
-      color: white;
-      padding: 22px 12px;
-      border-radius: 12px;
-      text-align: center;
-      border: 1px solid #352a48;
-      font-weight: bold;
-    }
-
-    .category:hover,
-    .category.active {
-      background: #f4c75e;
-      color: #171020;
-    }
-    .empty {
-      background: #211a30;
-      padding: 35px 15px;
-      text-align: center;
-      border-radius: 12px;
-      color: #c9c3d5;
-      border: 1px solid #352a48;
-    }
-
-    .artist {
-      margin: 15px 6% 50px;
-      padding: 35px 20px;
-      text-align: center;
-      border-radius: 15px;
-      background: linear-gradient(135deg, #35204c, #201a32);
-    }
-
-    .artist h2 { margin-bottom: 10px; }
-
-    .artist p {
-      color: #d1c8df;
-      margin-bottom: 20px;
-    }
-    footer {
-      text-align: center;
-      padding: 25px;
-      background: #191428;
-      color: #aaa2b8;
-      font-size: 13px;
-    }
-
-    @media(max-width: 500px) {
-      header { justify-content: center; }
-      nav { justify-content: center; }
-      .search { flex-direction: column; }
-      .search button { width: 100%; }
-    }
-
-    .hero-banner {
-      width: 100%;
-      max-width: 1000px;
-      margin: 30px auto 10px;
-      border-radius: 18px;
-      overflow: hidden;
-    }
-    .hero-banner img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 420px;
-      object-fit: cover;
     }
 
     .search-box {
@@ -176,13 +134,11 @@
 
     .search-box input {
       width: 100%;
-      padding: 14px;
-      border: 1px solid #f4c75e;
-      border-radius: 10px;
+      border-color: #f4c75e;
       background: #211c2d;
-      color: white;
       font-size: 16px;
     }
+
     .song-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -190,25 +146,37 @@
       margin-top: 25px;
     }
 
-    .song-card {
+    .song-card,
+    .top-artist-card {
       background: #211a30;
       border: 1px solid #352a48;
       border-radius: 12px;
       padding: 18px;
       overflow-wrap: anywhere;
+      transition: transform .2s ease, border-color .2s ease;
     }
 
-    .song-card h3 {
+    .song-card:hover,
+    .top-artist-card:hover {
+      transform: translateY(-3px);
+      border-color: #f4c75e;
+    }
+
+    .song-card h3,
+    .top-artist-card h3 {
       color: #f4c75e;
       margin-bottom: 8px;
     }
 
-    .song-card p {
+    .song-card p,
+    .top-artist-card p {
       color: #c9c3d5;
       margin-bottom: 8px;
     }
+
     .song-card audio {
       width: 100%;
+      min-height: 42px;
       margin: 12px 0;
     }
 
@@ -218,41 +186,41 @@
       margin-top: 8px;
     }
 
-    .play-count {
+    .play-count,
+    .artist-plays {
       color: #f4c75e !important;
       font-size: 13px;
       font-weight: bold;
     }
 
-    /* Artist picture beside each song */
     .song-artist-row {
       display: flex;
       align-items: center;
       gap: 10px;
       margin: 10px 0;
     }
-    .song-artist-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #352a48;
-      border: 2px solid #f4c75e;
-      flex-shrink: 0;
-    }
+
+    .song-artist-avatar,
     .song-artist-placeholder {
       width: 42px;
       height: 42px;
       border-radius: 50%;
+      flex-shrink: 0;
+      border: 2px solid #f4c75e;
+    }
+
+    .song-artist-avatar {
+      object-fit: cover;
+    }
+
+    .song-artist-placeholder {
       display: flex;
       align-items: center;
       justify-content: center;
       background: #352a48;
       color: #f4c75e;
-      border: 2px solid #f4c75e;
       font-weight: bold;
       font-size: 18px;
-      flex-shrink: 0;
     }
 
     .song-artist-name {
@@ -261,7 +229,6 @@
       margin: 0 !important;
     }
 
-    /* Make the artist picture and name clickable */
     .song-artist-link {
       background: transparent;
       border: 0;
@@ -282,12 +249,6 @@
       text-decoration: underline;
     }
 
-    .song-artist-link:focus-visible {
-      outline: 2px solid #f4c75e;
-      outline-offset: 4px;
-    }
-
-        /* Top Artists */
     .artist-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -295,28 +256,24 @@
     }
 
     .top-artist-card {
-      background: #211a30;
-      border: 1px solid #352a48;
-      border-radius: 12px;
-      padding: 20px;
       text-align: center;
-      overflow-wrap: anywhere;
     }
 
-    .artist-avatar {
-      width: 100px;
-      height: 100px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin-bottom: 12px;
-      background: #352a48;
-    }
-
+    .artist-avatar,
     .artist-placeholder {
       width: 100px;
       height: 100px;
       border-radius: 50%;
-      margin: 0 auto 12px;
+      margin-bottom: 12px;
+    }
+
+    .artist-avatar {
+      object-fit: cover;
+    }
+
+    .artist-placeholder {
+      margin-left: auto;
+      margin-right: auto;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -326,23 +283,13 @@
       font-weight: bold;
     }
 
-    .top-artist-card h3 {
-      color: #f4c75e;
-      margin-bottom: 8px;
-    }
-
-    .top-artist-card p {
-      color: #c9c3d5;
-      margin-bottom: 8px;
-    }
-
-    .artist-plays {
-      color: #f4c75e !important;
+    .artist-profile-button,
+    .artist-song-button {
+      margin-top: 10px;
+      padding: 10px 14px;
       font-size: 13px;
-      font-weight: bold;
     }
 
-    /* Artist Profile */
     #artist-profile {
       display: none;
       padding: 45px 6%;
@@ -357,27 +304,27 @@
       margin: 0 auto 30px;
     }
 
-    .profile-avatar {
-      width: 140px;
-      height: 140px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 4px solid #f4c75e;
-      margin-bottom: 15px;
-      background: #352a48;
-    }
-
+    .profile-avatar,
     .profile-placeholder {
       width: 140px;
       height: 140px;
       border-radius: 50%;
-      margin: 0 auto 15px;
+      margin-bottom: 15px;
+      border: 4px solid #f4c75e;
+    }
+
+    .profile-avatar {
+      object-fit: cover;
+    }
+
+    .profile-placeholder {
+      margin-left: auto;
+      margin-right: auto;
       display: flex;
       align-items: center;
       justify-content: center;
       background: #352a48;
       color: #f4c75e;
-      border: 4px solid #f4c75e;
       font-size: 50px;
       font-weight: bold;
     }
@@ -404,243 +351,275 @@
       margin-bottom: 25px;
     }
 
-    .artist-profile-button,
-    .artist-song-button {
-      margin-top: 10px;
-      padding: 10px 14px;
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 14px;
+    }
+
+    .category {
+      background: #211a30;
+      color: white;
+      padding: 22px 12px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid #352a48;
+      font-weight: bold;
+    }
+
+    .category:hover,
+    .category.active {
+      background: #f4c75e;
+      color: #171020;
+    }
+
+    .empty {
+      background: #211a30;
+      padding: 35px 15px;
+      text-align: center;
+      border-radius: 12px;
+      color: #c9c3d5;
+      border: 1px solid #352a48;
+    }
+
+    .hero-banner {
+      width: 100%;
+      max-width: 1000px;
+      margin: 30px auto 10px;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .hero-banner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 420px;
+      object-fit: cover;
+    }
+
+    .artist {
+      margin: 15px 6% 50px;
+      padding: 35px 20px;
+      text-align: center;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #35204c, #201a32);
+    }
+
+    .artist p {
+      color: #d1c8df;
+      margin-bottom: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #191428;
+      color: #aaa2b8;
       font-size: 13px;
     }
-/* Shopora Music - Mobile Design Upgrade */
 
-header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
-}
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+        padding: 12px 4%;
+        gap: 8px;
+      }
 
-nav a {
-  padding: 8px 10px;
-  border-radius: 8px;
-  transition: background 0.2s ease;
-}
+      .logo {
+        font-size: 22px;
+      }
 
-nav a:hover {
-  background: #352a48;
-}
+      nav {
+        width: 100%;
+        justify-content: center;
+        gap: 6px;
+      }
 
-.song-card,
-.top-artist-card {
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
+      nav a {
+        font-size: 13px;
+        padding: 8px;
+      }
 
-.song-card:hover,
-.top-artist-card:hover {
-  transform: translateY(-3px);
-  border-color: #f4c75e;
-}
+      .hero {
+        padding: 45px 5%;
+      }
 
-button,
-.button,
-.category {
-  min-height: 44px;
-  touch-action: manipulation;
-}
+      .search {
+        flex-direction: column;
+      }
 
-.song-card audio {
-  min-height: 42px;
-}
+      .search button {
+        width: 100%;
+      }
 
-@media (max-width: 600px) {
-  header {
-    padding: 12px 4%;
-    gap: 8px;
-  }
+      .section {
+        padding: 30px 5%;
+      }
 
-  .logo {
-    font-size: 22px;
-  }
+      .section h2 {
+        font-size: 22px;
+      }
 
-  nav {
-    width: 100%;
-    justify-content: center;
-    gap: 6px;
-  }
+      .song-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
 
-  nav a {
-    font-size: 13px;
-    padding: 8px;
-  }
+      .song-card {
+        padding: 16px;
+      }
 
-  .hero {
-    padding: 45px 5%;
-  }
+      .categories {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
 
-  .section {
-    padding: 30px 5%;
-  }
+      .category {
+        padding: 14px 8px;
+        font-size: 13px;
+      }
 
-  .section h2 {
-    font-size: 22px;
-  }
-
-  .song-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-  }
-
-  .song-card {
-    padding: 16px;
-  }
-
-  .categories {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .category {
-    padding: 14px 8px;
-    font-size: 13px;
-  }
-
-  .artist {
-    margin: 10px 5% 35px;
-  }
-}
-    
+      .artist {
+        margin: 10px 5% 35px;
+      }
+    }
   </style>
 </head>
 
 <body>
-<header>
-  <div class="logo">♫ Shopora Music</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#music">Music</a>
-    <a href="#popular">Popular Songs</a>
-    <a href="#top-artists">Top Artists</a>
-    <a href="#recently-played">Recently Played</a>
-    <a href="#categories">Categories</a>
-    <a href="#artists">Artists</a>
-  </nav>
-</header>
+  <header>
+    <div class="logo">♫ Shopora Music</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#music">Music</a>
+      <a href="#featured-songs">Featured Songs</a>
+      <a href="#popular">Popular Songs</a>
+      <a href="#featured-artists">Featured Artists</a>
+      <a href="#top-artists">Top Artists</a>
+      <a href="#recently-played">Recently Played</a>
+      <a href="#categories">Categories</a>
+      <a href="#artists">Artists</a>
+    </nav>
+  </header>
 
-<section class="hero" id="home">
-  <h1>Discover Your <span>Sound.</span></h1>
-  <p>Stream, discover and download music from talented artists.</p>
-  <form class="search" id="search-form">
-    <input id="search-input" type="search"
-      placeholder="Search songs or artists...">
-    <button type="submit">Search</button>
-  </form>
-</section>
+  <section class="hero" id="home">
+    <h1>Discover Your <span>Sound.</span></h1>
+    <p>Stream, discover and download music from talented artists.</p>
+    <form class="search" id="search-form">
+      <input id="search-input" type="search"
+        placeholder="Search songs or artists...">
+      <button type="submit">Search</button>
+    </form>
+  </section>
 
-<section class="section" id="music">
-  <h2>♫ Latest Releases</h2>
-
-  <div class="search-box">
-    <input
-      type="search"
-      id="song-search"
-      placeholder="Search songs or artists..."
-    >
-  </div>
-
-  <div id="song-list" class="song-grid">
-    <div class="empty">
-      <p>🎵</p>
-      <h3>Welcome to Shopora Music</h3>
-      <p>Loading music library...</p>
+  <section class="section" id="music">
+    <h2>♫ Latest Releases</h2>
+    <div class="search-box">
+      <input type="search" id="song-search"
+        placeholder="Search songs or artists...">
     </div>
-  </div>
 
-  <div class="hero-banner">
-    <img src="shopora-music-banner.jpg"
-         alt="Shopora Music homepage banner">
-  </div>
-</section>
-
-<section class="section" id="popular">
-  <h2>🔥 Popular Songs</h2>
-
-  <div id="popular-song-list" class="song-grid">
-    <div class="empty">Loading popular songs...</div>
-  </div>
-</section>
-
-<section class="section" id="top-artists">
-  <h2>🌟 Top Artists</h2>
-
-  <div id="top-artist-list" class="artist-grid">
-    <div class="empty">Loading top artists...</div>
-  </div>
-</section>
-
-<section id="artist-profile">
-  <button type="button" class="back-button" id="back-to-artists">
-    ← Back to Top Artists
-  </button>
-
-  <div class="profile-header">
-    <div id="profile-picture-container"></div>
-
-    <h2 class="profile-name" id="profile-name">
-      Artist Name
-    </h2>
-
-    <p class="profile-bio" id="profile-bio">
-      Artist biography
-    </p>
-
-    <p class="profile-stat" id="profile-total-plays">
-      ▶ 0 total plays
-    </p>
-  </div>
-
-  <h2>🎵 Songs by This Artist</h2>
-
-  <div id="artist-profile-songs" class="song-grid">
-    <div class="empty">Loading artist songs...</div>
-  </div>
-</section>
-
-<section class="section" id="recently-played">
-  <h2>🕘 Recently Played</h2>
-
-  <div id="recently-played-list" class="song-grid">
-    <div class="empty">
-      Your recently played songs will appear here.
+    <div id="song-list" class="song-grid">
+      <div class="empty">
+        <p>🎵</p>
+        <h3>Welcome to Shopora Music</h3>
+        <p>Loading music library...</p>
+      </div>
     </div>
-  </div>
-</section>
 
-<section class="section" id="categories">
-  <h2>Explore Music</h2>
+    <div class="hero-banner">
+      <img src="shopora-music-banner.jpg"
+        alt="Shopora Music homepage banner">
+    </div>
+  </section>
 
-  <div class="categories">
-    <button type="button" class="category" data-genre="Afrobeats">🎤 Afrobeats</button>
-    <button type="button" class="category" data-genre="Hip-hop">🎧 Hip-hop</button>
-    <button type="button" class="category" data-genre="Gospel">💃 Gospel</button>
-    <button type="button" class="category" data-genre="R&B">🎸 R&B</button>
-    <button type="button" class="category" data-genre="Reggae">🥁 Reggae</button>
-    <button type="button" class="category" data-genre="Pop">🎼 Pop</button>
-    <button type="button" class="category" data-genre="Dancehall">🎵 Dancehall</button>
-    <button type="button" class="category" data-genre="Traditional">🪘 Traditional</button>
-    <button type="button" class="category" data-genre="">All Music</button>
-  </div>
-</section>
+  <!-- Featured Songs -->
+  <section class="section" id="featured-songs">
+    <h2>✨ Featured Songs</h2>
+    <div id="featured-song-list" class="song-grid">
+      <div class="empty">Loading featured songs...</div>
+    </div>
+  </section>
 
-<section class="artist" id="artists">
-  <h2>Are You a Music Artist?</h2>
-  <p>Join Shopora Music and share your music with the world.</p>
-  <a class="button" href="artist.html">Artist Registration</a>
-</section>
+  <section class="section" id="popular">
+    <h2>🔥 Popular Songs</h2>
+    <div id="popular-song-list" class="song-grid">
+      <div class="empty">Loading popular songs...</div>
+    </div>
+  </section>
 
-<footer>
-  <p>© 2026 Shopora Music. All rights reserved.</p>
-  <p>Discover Your Sound.</p>
-</footer>
+  <!-- Featured Artists -->
+  <section class="section" id="featured-artists">
+    <h2>🌟 Featured Artists</h2>
+    <div id="featured-artist-list" class="artist-grid">
+      <div class="empty">Loading featured artists...</div>
+    </div>
+  </section>
 
+  <section class="section" id="top-artists">
+    <h2>🌟 Top Artists</h2>
+    <div id="top-artist-list" class="artist-grid">
+      <div class="empty">Loading top artists...</div>
+    </div>
+  </section>
+
+  <section id="artist-profile">
+    <button type="button" class="back-button" id="back-to-artists">
+      ← Back to Top Artists
+    </button>
+
+    <div class="profile-header">
+      <div id="profile-picture-container"></div>
+      <h2 class="profile-name" id="profile-name">Artist Name</h2>
+      <p class="profile-bio" id="profile-bio">Artist biography</p>
+      <p class="profile-stat" id="profile-total-plays">
+        ▶ 0 total plays
+      </p>
+    </div>
+
+    <h2>🎵 Songs by This Artist</h2>
+    <div id="artist-profile-songs" class="song-grid">
+      <div class="empty">Loading artist songs...</div>
+    </div>
+  </section>
+
+  <section class="section" id="recently-played">
+    <h2>🕘 Recently Played</h2>
+    <div id="recently-played-list" class="song-grid">
+      <div class="empty">
+        Your recently played songs will appear here.
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="categories">
+    <h2>Explore Music</h2>
+    <div class="categories">
+      <button type="button" class="category" data-genre="Afrobeats">🎤 Afrobeats</button>
+      <button type="button" class="category" data-genre="Hip-hop">🎧 Hip-hop</button>
+      <button type="button" class="category" data-genre="Gospel">💃 Gospel</button>
+      <button type="button" class="category" data-genre="R&B">🎸 R&B</button>
+      <button type="button" class="category" data-genre="Reggae">🥁 Reggae</button>
+      <button type="button" class="category" data-genre="Pop">🎼 Pop</button>
+      <button type="button" class="category" data-genre="Dancehall">🎵 Dancehall</button>
+      <button type="button" class="category" data-genre="Traditional">🪘 Traditional</button>
+      <button type="button" class="category" data-genre="">All Music</button>
+    </div>
+  </section>
+
+  <section class="artist" id="artists">
+    <h2>Are You a Music Artist?</h2>
+    <p>Join Shopora Music and share your music with the world.</p>
+    <a class="button" href="artist.html">Artist Registration</a>
+  </section>
+
+  <footer>
+    <p>© 2026 Shopora Music. All rights reserved.</p>
+    <p>Discover Your Sound.</p>
+  </footer>
+
+  
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
@@ -652,15 +631,15 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-  let allApprovedSongs = [];
+let allApprovedSongs = [];
 let allTopArtists = [];
 let activeGenre = "";
 
 // Load approved songs.
 async function loadShoporaSongs() {
   const songList = document.getElementById("song-list");
-
   songList.textContent = "Loading approved songs...";
+
   const { data: songs, error } = await supabaseClient
     .from("songs")
     .select(`
@@ -693,7 +672,7 @@ async function loadShoporaSongs() {
         .createSignedUrl(song.storage_path, 3600);
 
     song.signedUrl = audioError ? null : audio.signedUrl;
-        song.coverSignedUrl = null;
+    song.coverSignedUrl = null;
 
     if (song.cover_path) {
       const { data: cover, error: coverError } =
@@ -704,12 +683,14 @@ async function loadShoporaSongs() {
       song.coverSignedUrl =
         coverError ? null : cover.signedUrl;
     }
+
     song.play_count = Number(song.play_count || 0);
   }
 
   displayShoporaSongs(allApprovedSongs);
   displayRecentlyPlayed();
   displayPopularSongs();
+  displayFeaturedSongs();
 
   await loadTopArtists();
 }
@@ -719,7 +700,6 @@ function createSongCard(song) {
   const card = document.createElement("div");
   card.className = "song-card";
 
-  
   // Song cover picture.
   const coverFrame = document.createElement("div");
   coverFrame.style.width = "100%";
@@ -747,7 +727,6 @@ function createSongCard(song) {
   }
 
   card.appendChild(coverFrame);
-  
 
   const title = document.createElement("h3");
   title.textContent = song.title;
@@ -792,10 +771,9 @@ function createSongCard(song) {
   const artist = document.createElement("p");
   artist.className = "song-artist-name";
   artist.textContent = artistName;
-
   artistRow.appendChild(artist);
 
-  // Open artist profile when the picture or name is clicked.
+  // Open artist profile when picture or name is clicked.
   if (song.artist_id) {
     artistRow.addEventListener("click", function() {
       const cachedArtist = allTopArtists.find(
@@ -858,7 +836,6 @@ function createSongCard(song) {
 
     player.addEventListener("play", function() {
       if (countedThisPlayback) return;
-
       countedThisPlayback = true;
       recordSongPlay(song, player);
     });
@@ -896,6 +873,7 @@ function renderSongCards(container, songs, emptyMessage) {
   });
 }
 
+// Display latest releases.
 function displayShoporaSongs(songs) {
   const songList = document.getElementById("song-list");
 
@@ -903,6 +881,25 @@ function displayShoporaSongs(songs) {
     songList,
     songs,
     "No matching songs found."
+  );
+}
+
+// Display the 3 most-played approved songs as Featured Songs.
+function displayFeaturedSongs() {
+  const container = document.getElementById("featured-song-list");
+  if (!container) return;
+
+  const featuredSongs = [...allApprovedSongs]
+    .filter(song => song.signedUrl)
+    .sort((a, b) =>
+      Number(b.play_count || 0) - Number(a.play_count || 0)
+    )
+    .slice(0, 3);
+
+  renderSongCards(
+    container,
+    featuredSongs,
+    "Featured songs will appear here as music is approved."
   );
 }
 
@@ -922,10 +919,7 @@ function saveRecentlyPlayed(songId, player) {
       JSON.stringify(history)
     );
 
-    if (
-      !player ||
-      !player.closest("#recently-played-list")
-    ) {
+    if (!player || !player.closest("#recently-played-list")) {
       displayRecentlyPlayed();
     }
   } catch (error) {
@@ -957,13 +951,13 @@ async function recordSongPlay(song, player) {
   }
 
   displayPopularSongs();
-  loadTopArtists();
+  displayFeaturedSongs();
+  await loadTopArtists();
 }
 
 // Display recently played songs.
 function displayRecentlyPlayed() {
   const container = document.getElementById("recently-played-list");
-
   if (!container) return;
 
   try {
@@ -982,16 +976,13 @@ function displayRecentlyPlayed() {
     );
   } catch (error) {
     console.error("Could not load listening history:", error);
-
-    container.textContent =
-      "Recently played songs are unavailable.";
+    container.textContent = "Recently played songs are unavailable.";
   }
 }
 
 // Display the 10 most played approved songs.
 function displayPopularSongs() {
   const container = document.getElementById("popular-song-list");
-
   if (!container) return;
 
   const popularSongs = [...allApprovedSongs]
@@ -1007,11 +998,13 @@ function displayPopularSongs() {
     "No popular songs are available yet. Start listening to discover music!"
   );
 }
+</script>
 
-  // Load the top artists.
+
+<script>
+// Load the top artists.
 async function loadTopArtists() {
   const container = document.getElementById("top-artist-list");
-
   if (!container) return;
 
   const { data, error } = await supabaseClient.rpc(
@@ -1025,6 +1018,7 @@ async function loadTopArtists() {
   }
 
   allTopArtists = data || [];
+  displayFeaturedArtists();
   container.replaceChildren();
 
   if (allTopArtists.length === 0) {
@@ -1057,7 +1051,6 @@ async function loadTopArtists() {
       placeholder.className = "artist-placeholder";
       placeholder.textContent =
         (artist.display_name || "A").charAt(0).toUpperCase();
-
       card.appendChild(placeholder);
     }
 
@@ -1084,6 +1077,76 @@ async function loadTopArtists() {
     });
 
     card.append(name, bio, plays, viewButton);
+    container.appendChild(card);
+  });
+}
+
+// Display the 3 most-played Featured Artists.
+function displayFeaturedArtists() {
+  const container = document.getElementById("featured-artist-list");
+  if (!container) return;
+
+  container.replaceChildren();
+
+  const featuredArtists = [...allTopArtists]
+    .sort((a, b) =>
+      Number(b.total_plays || 0) - Number(a.total_plays || 0)
+    )
+    .slice(0, 3);
+
+  if (featuredArtists.length === 0) {
+    container.textContent =
+      "Featured artists will appear here when artists join Shopora Music.";
+    return;
+  }
+
+  featuredArtists.forEach(artist => {
+    const card = document.createElement("div");
+    card.className = "top-artist-card";
+
+    if (artist.avatar_url) {
+      const image = document.createElement("img");
+      image.className = "artist-avatar";
+      image.src = artist.avatar_url;
+      image.alt = artist.display_name + " profile picture";
+      image.loading = "lazy";
+
+      image.onerror = function() {
+        const placeholder = document.createElement("div");
+        placeholder.className = "artist-placeholder";
+        placeholder.textContent =
+          (artist.display_name || "A").charAt(0).toUpperCase();
+        image.replaceWith(placeholder);
+      };
+
+      card.appendChild(image);
+    } else {
+      const placeholder = document.createElement("div");
+      placeholder.className = "artist-placeholder";
+      placeholder.textContent =
+        (artist.display_name || "A").charAt(0).toUpperCase();
+      card.appendChild(placeholder);
+    }
+
+    const name = document.createElement("h3");
+    name.textContent = artist.display_name || "Unknown Artist";
+
+    const plays = document.createElement("p");
+    plays.className = "artist-plays";
+    plays.textContent =
+      "▶ " + Number(artist.total_plays || 0).toLocaleString() +
+      " total plays";
+
+    const viewButton = document.createElement("button");
+    viewButton.type = "button";
+    viewButton.className = "artist-profile-button";
+    viewButton.textContent = "View Artist Profile";
+
+    viewButton.addEventListener("click", function() {
+      openArtistProfile(artist.artist_id, artist);
+    });
+
+    card.append(name, plays, viewButton);
     container.appendChild(card);
   });
 }
@@ -1184,7 +1247,6 @@ async function openArtistProfile(artistId, artistData = null) {
   }
 
   const profileSongList = artistSongs || [];
-
   let totalPlays = 0;
 
   profileSongList.forEach(song => {
@@ -1267,7 +1329,6 @@ document.querySelectorAll(".category").forEach(button => {
     });
 
     button.classList.add("active");
-
     activeGenre = button.dataset.genre || "";
 
     const filteredSongs = activeGenre
@@ -1328,10 +1389,11 @@ if (searchForm) {
   });
 }
 
-  // Load Shopora Music when the page opens.
+// Load Shopora Music when the page opens.
 loadShoporaSongs();
 </script>
 
 </body>
 </html>
+
   
