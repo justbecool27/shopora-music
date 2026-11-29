@@ -2041,6 +2041,7 @@ if (listenerLogoutButton) {
 }
 
 
+  
 // Restore an existing login when the homepage opens.
 async function initializeListenerAccount() {
   const { data, error } =
@@ -2055,6 +2056,7 @@ async function initializeListenerAccount() {
 
   if (data.session?.user) {
     await saveListenerProfile(data.session.user);
+    await loadListenerProfile(data.session.user);
   }
 }
 
@@ -2066,13 +2068,16 @@ supabaseClient.auth.onAuthStateChange(
   function(event, session) {
     updateListenerAuthUI(session);
     loadFavoriteSongs();
+
+    if (session?.user) {
+      loadListenerProfile(session.user);
+    }
   }
 );
 
 // Load Shopora Music when the page opens.
 loadShoporaSongs();
 
-  
 
   // Clear recently played songs.
 const clearRecentlyPlayedButton =
