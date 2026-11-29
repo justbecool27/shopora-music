@@ -737,7 +737,7 @@ const supabaseClient = window.supabase.createClient(
 let allApprovedSongs = [];
 let allTopArtists = [];
 let activeGenre = "";
-
+let favoriteSongIds = new Set();
 // Load approved songs.
 async function loadShoporaSongs() {
   const songList = document.getElementById("song-list");
