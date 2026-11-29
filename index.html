@@ -1051,7 +1051,7 @@ async function loadFavoriteSongs() {
 
     if (container) {
       container.textContent =
-        "Unable to load your favorite songs.";
+        "Favorites error: " + error.message;
     }
     return;
   }
