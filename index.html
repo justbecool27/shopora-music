@@ -685,11 +685,55 @@
     </div>
 
     <div id="listener-logged-in" hidden>
-      <p id="listener-welcome"></p>
-      <button type="button" id="listener-logout-button">
-        Log Out
-      </button>
-    </div>
+
+  <h3>My Listener Profile</h3>
+
+  <div style="text-align:center; margin:20px 0;">
+
+    <img
+      id="listener-avatar-preview"
+      src="https://placehold.co/150x150?text=Profile"
+      alt="Listener profile picture"
+      style="
+        width:120px;
+        height:120px;
+        border-radius:50%;
+        object-fit:cover;
+        border:3px solid #f4c75e;
+        display:block;
+        margin:0 auto 12px;
+      "
+    >
+
+    <input
+      type="file"
+      id="listener-avatar-file"
+      accept="image/jpeg,image/png,image/webp"
+    >
+
+  </div>
+
+  <label for="listener-edit-name">Display Name</label>
+
+  <input
+    type="text"
+    id="listener-edit-name"
+    placeholder="Enter your display name"
+  >
+
+  <button type="button" id="listener-save-profile">
+    Save Profile
+  </button>
+
+  <p id="listener-profile-message" aria-live="polite"></p>
+
+  <p id="listener-welcome"></p>
+
+  <button type="button" id="listener-logout-button">
+    Log Out
+  </button>
+
+</div>
 
     <p id="listener-auth-message" aria-live="polite"></p>
 
