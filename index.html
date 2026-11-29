@@ -1822,6 +1822,162 @@ if (listenerSignupButton) {
   });
 }
 
+
+ // Load a listener's saved profile.
+async function loadListenerProfile(user) {
+  if (!user) return;
+
+  const { data, error } = await supabaseClient
+    .from("listener_profiles")
+    .select("display_name, avatar_url")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Could not load listener profile:", error);
+    return;
+  }
+
+  if (data) {
+    const nameInput =
+      document.getElementById("listener-edit-name");
+
+    const avatarPreview =
+      document.getElementById("listener-avatar-preview");
+
+    if (nameInput) {
+      nameInput.value = data.display_name || "";
+    }
+
+    if (avatarPreview && data.avatar_url) {
+      avatarPreview.src = data.avatar_url;
+    }
+  }
+}
+
+// Preview a selected profile picture.
+const listenerAvatarInput =
+  document.getElementById("listener-avatar-file");
+
+if (listenerAvatarInput) {
+  listenerAvatarInput.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (!file) return;
+
+    const preview =
+      document.getElementById("listener-avatar-preview");
+
+    if (preview) {
+      preview.src = URL.createObjectURL(file);
+    }
+  });
+}
+
+// Save listener profile.
+const saveListenerProfileButton =
+  document.getElementById("listener-save-profile");
+
+if (saveListenerProfileButton) {
+  saveListenerProfileButton.addEventListener("click", async function() {
+    const message =
+      document.getElementById("listener-profile-message");
+
+    const nameInput =
+      document.getElementById("listener-edit-name");
+
+    const avatarInput =
+      document.getElementById("listener-avatar-file");
+
+    const displayName = nameInput.value.trim();
+    const file = avatarInput.files[0];
+
+    const { data: authData } =
+      await supabaseClient.auth.getUser();
+
+    const user = authData.user;
+
+    if (!user) {
+      message.textContent = "Please sign in first.";
+      return;
+    }
+
+    if (!displayName) {
+      message.textContent = "Please enter your display name.";
+      return;
+    }
+
+    if (file && !["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      message.textContent = "Please select a JPG, PNG, or WebP picture.";
+      return;
+    }
+
+    if (file && file.size > 2 * 1024 * 1024) {
+      message.textContent = "Your picture must be smaller than 2 MB.";
+      return;
+    }
+
+    message.textContent = "Saving your profile...";
+
+    let avatarUrl;
+
+    if (file) {
+      const extension = file.name.split(".").pop().toLowerCase();
+      const filePath = user.id + "/" + Date.now() + "." + extension;
+
+      const { error: uploadError } =
+        await supabaseClient.storage
+          .from("listener-profiles")
+          .upload(filePath, file);
+
+      if (uploadError) {
+        message.textContent = "Picture upload failed: " + uploadError.message;
+        return;
+      }
+
+      const { data: publicData } =
+        supabaseClient.storage
+          .from("listener-profiles")
+          .getPublicUrl(filePath);
+
+      avatarUrl = publicData.publicUrl;
+    }
+
+    const profileUpdate = {
+      id: user.id,
+      display_name: displayName
+    };
+
+    if (avatarUrl) {
+      profileUpdate.avatar_url = avatarUrl;
+    }
+
+    const { error } = await supabaseClient
+      .from("listener_profiles")
+      .upsert(profileUpdate, { onConflict: "id" });
+
+    if (error) {
+      message.textContent = "Profile save failed: " + error.message;
+      return;
+    }
+
+    await supabaseClient.auth.updateUser({
+      data: { display_name: displayName }
+    });
+
+    const welcome =
+      document.getElementById("listener-welcome");
+
+    if (welcome) {
+      welcome.textContent =
+        "Welcome to Shopora Music, " + displayName + "!";
+    }
+
+    message.textContent = "Your profile was saved successfully! 🎉";
+  });
+}
+
+  
 // Listener sign in.
 const listenerLoginButton =
   document.getElementById("listener-login-button");
