@@ -1884,6 +1884,7 @@ if (listenerLogoutButton) {
   });
 }
 
+
 // Restore an existing login when the homepage opens.
 async function initializeListenerAccount() {
   const { data, error } =
@@ -1896,25 +1897,26 @@ async function initializeListenerAccount() {
 
   updateListenerAuthUI(data.session);
 
-  
-if (data.session?.user) {
-  await saveListenerProfile(data.session.user);
-  await loadListenerProfile(data.session.user);
+  if (data.session?.user) {
+    await saveListenerProfile(data.session.user);
+  }
 }
+
+// Start listener account initialization.
 initializeListenerAccount();
 
-  supabaseClient.auth.onAuthStateChange(
+// Keep the account display updated when authentication changes.
+supabaseClient.auth.onAuthStateChange(
   function(event, session) {
     updateListenerAuthUI(session);
     loadFavoriteSongs();
-
-    if (session?.user) {
-      loadListenerProfile(session.user);
-    }
   }
 );
+
 // Load Shopora Music when the page opens.
 loadShoporaSongs();
+
+  
 
   // Clear recently played songs.
 const clearRecentlyPlayedButton =
