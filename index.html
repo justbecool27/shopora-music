@@ -1903,14 +1903,16 @@ if (data.session?.user) {
 }
 initializeListenerAccount();
 
-// Keep the account display updated when authentication changes.
-supabaseClient.auth.onAuthStateChange(
+  supabaseClient.auth.onAuthStateChange(
   function(event, session) {
     updateListenerAuthUI(session);
     loadFavoriteSongs();
+
+    if (session?.user) {
+      loadListenerProfile(session.user);
+    }
   }
 );
-  
 // Load Shopora Music when the page opens.
 loadShoporaSongs();
 
