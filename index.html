@@ -1863,9 +1863,9 @@ initializeListenerAccount();
 supabaseClient.auth.onAuthStateChange(
   function(event, session) {
     updateListenerAuthUI(session);
+    loadFavoriteSongs();
   }
 );
-
   
 // Load Shopora Music when the page opens.
 loadShoporaSongs();
