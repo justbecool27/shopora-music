@@ -904,6 +904,20 @@ function createSongCard(song) {
 
   card.append(title, artistRow, genre, plays);
 
+  // Add Favorite button.
+const favoriteButton = document.createElement("button");
+favoriteButton.type = "button";
+favoriteButton.className = "favorite-song-button";
+favoriteButton.textContent = favoriteSongIds.has(song.id)
+  ? "❤️ Remove Favorite"
+  : "♡ Add to Favorites";
+
+favoriteButton.addEventListener("click", function() {
+  toggleFavoriteSong(song, favoriteButton);
+});
+
+card.appendChild(favoriteButton);
+
   // Add artist profile button.
   if (song.artist_id) {
     const profileButton = document.createElement("button");
