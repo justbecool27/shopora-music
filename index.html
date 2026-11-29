@@ -1896,11 +1896,11 @@ async function initializeListenerAccount() {
 
   updateListenerAuthUI(data.session);
 
-  if (data.session?.user) {
-    await saveListenerProfile(data.session.user);
-  }
+  
+if (data.session?.user) {
+  await saveListenerProfile(data.session.user);
+  await loadListenerProfile(data.session.user);
 }
-
 initializeListenerAccount();
 
 // Keep the account display updated when authentication changes.
