@@ -990,6 +990,150 @@ function renderSongCards(container, songs, emptyMessage) {
   });
 }
 
+  
+// ==========================================
+// SHOPORA MUSIC - FAVORITE SONGS
+// ==========================================
+
+// Display saved favorite songs.
+function displayFavoriteSongs() {
+  const container =
+    document.getElementById("favorites-list");
+
+  if (!container) return;
+
+  const favoriteSongs = allApprovedSongs.filter(
+    song => favoriteSongIds.has(song.id) && song.signedUrl
+  );
+
+  renderSongCards(
+    container,
+    favoriteSongs,
+    "You haven't added any favorite songs yet."
+  );
+}
+
+// Load favorites belonging to the signed-in listener.
+async function loadFavoriteSongs() {
+  const container =
+    document.getElementById("favorites-list");
+
+  const { data: sessionData, error: sessionError } =
+    await supabaseClient.auth.getSession();
+
+  if (sessionError) {
+    console.error("Favorite session error:", sessionError);
+    return;
+  }
+
+  const user = sessionData.session?.user;
+
+  if (!user) {
+    favoriteSongIds.clear();
+
+    if (container) {
+      renderSongCards(
+        container,
+        [],
+        "Sign in to see your favorite songs."
+      );
+    }
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from("favorite_songs")
+    .select("song_id")
+    .eq("listener_id", user.id);
+
+  if (error) {
+    console.error("Could not load favorites:", error);
+
+    if (container) {
+      container.textContent =
+        "Unable to load your favorite songs.";
+    }
+    return;
+  }
+
+  favoriteSongIds = new Set(
+    (data || []).map(item => item.song_id)
+  );
+
+  displayFavoriteSongs();
+}
+
+// Add or remove a favorite song.
+async function toggleFavoriteSong(song, button) {
+  const message =
+    document.getElementById("listener-auth-message");
+
+  const { data, error: sessionError } =
+    await supabaseClient.auth.getSession();
+
+  if (sessionError) {
+    if (message) message.textContent = sessionError.message;
+    return;
+  }
+
+  const user = data.session?.user;
+
+  if (!user) {
+    if (message) {
+      message.textContent =
+        "Please sign in before adding favorite songs.";
+    }
+
+    document.getElementById("listener-account")
+      ?.scrollIntoView({ behavior: "smooth" });
+
+    return;
+  }
+
+  if (favoriteSongIds.has(song.id)) {
+    const { error } = await supabaseClient
+      .from("favorite_songs")
+      .delete()
+      .eq("listener_id", user.id)
+      .eq("song_id", song.id);
+
+    if (error) {
+      if (message) message.textContent = error.message;
+      console.error(error);
+      return;
+    }
+
+    favoriteSongIds.delete(song.id);
+    button.textContent = "♡ Add to Favorites";
+
+    if (message) {
+      message.textContent = "Song removed from your favorites.";
+    }
+  } else {
+    const { error } = await supabaseClient
+      .from("favorite_songs")
+      .insert({
+        listener_id: user.id,
+        song_id: song.id
+      });
+
+    if (error) {
+      if (message) message.textContent = error.message;
+      console.error(error);
+      return;
+    }
+
+    favoriteSongIds.add(song.id);
+    button.textContent = "❤️ Remove Favorite";
+
+    if (message) {
+      message.textContent = "Song added to your favorites!";
+    }
+  }
+
+  displayFavoriteSongs();
+}
+
 // Display latest releases.
 function displayShoporaSongs(songs) {
   const songList = document.getElementById("song-list");
