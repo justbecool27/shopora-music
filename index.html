@@ -1502,6 +1502,213 @@ if (searchForm) {
   });
 }
 
+
+// ==========================================
+// SHOPORA MUSIC - LISTENER AUTHENTICATION
+// ==========================================
+
+// Save or update a listener's profile.
+async function saveListenerProfile(user) {
+  if (!user) return;
+
+  const displayName =
+    user.user_metadata?.display_name ||
+    user.email?.split("@")[0] ||
+    "Shopora Listener";
+
+  const { error } = await supabaseClient
+    .from("listener_profiles")
+    .upsert(
+      {
+        id: user.id,
+        display_name: displayName
+      },
+      { onConflict: "id" }
+    );
+
+  if (error) {
+    console.error("Profile save error:", error);
+  }
+}
+
+// Update the account display.
+function updateListenerAuthUI(session) {
+  const signupForm =
+    document.getElementById("listener-signup-form");
+
+  const loginForm =
+    document.getElementById("listener-login-form");
+
+  const loggedIn =
+    document.getElementById("listener-logged-in");
+
+  const welcome =
+    document.getElementById("listener-welcome");
+
+  if (session && session.user) {
+    if (signupForm) signupForm.hidden = true;
+    if (loginForm) loginForm.hidden = true;
+    if (loggedIn) loggedIn.hidden = false;
+
+    if (welcome) {
+      welcome.textContent =
+        "Welcome to Shopora Music, " +
+        (session.user.user_metadata?.display_name ||
+         session.user.email) + "!";
+    }
+  } else {
+    if (signupForm) signupForm.hidden = false;
+    if (loginForm) loginForm.hidden = false;
+    if (loggedIn) loggedIn.hidden = true;
+  }
+}
+
+// Listener registration.
+const listenerSignupButton =
+  document.getElementById("listener-signup-button");
+
+if (listenerSignupButton) {
+  listenerSignupButton.addEventListener("click", async function() {
+    const name =
+      document.getElementById("listener-name").value.trim();
+
+    const email =
+      document.getElementById("listener-signup-email").value.trim();
+
+    const password =
+      document.getElementById("listener-signup-password").value;
+
+    const message =
+      document.getElementById("listener-auth-message");
+
+    if (!name || !email || !password) {
+      message.textContent = "Please complete all registration fields.";
+      return;
+    }
+
+    if (password.length < 6) {
+      message.textContent = "Your password must contain at least 6 characters.";
+      return;
+    }
+
+    message.textContent = "Creating your account...";
+
+    const { data, error } =
+      await supabaseClient.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+          data: {
+            display_name: name
+          }
+        }
+      });
+
+    if (error) {
+      message.textContent = error.message;
+      return;
+    }
+
+    if (data.session && data.user) {
+      await saveListenerProfile(data.user);
+      updateListenerAuthUI(data.session);
+      message.textContent = "Your account was created successfully!";
+    } else {
+      message.textContent =
+        "Registration successful! Please check your email to confirm your account before signing in.";
+    }
+  });
+}
+
+// Listener sign in.
+const listenerLoginButton =
+  document.getElementById("listener-login-button");
+
+if (listenerLoginButton) {
+  listenerLoginButton.addEventListener("click", async function() {
+    const email =
+      document.getElementById("listener-login-email").value.trim();
+
+    const password =
+      document.getElementById("listener-login-password").value;
+
+    const message =
+      document.getElementById("listener-auth-message");
+
+    if (!email || !password) {
+      message.textContent = "Please enter your email and password.";
+      return;
+    }
+
+    message.textContent = "Signing in...";
+
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
+
+    if (error) {
+      message.textContent = error.message;
+      return;
+    }
+
+    await saveListenerProfile(data.user);
+    updateListenerAuthUI(data.session);
+
+    message.textContent = "You are now signed in!";
+  });
+}
+
+// Listener log out.
+const listenerLogoutButton =
+  document.getElementById("listener-logout-button");
+
+if (listenerLogoutButton) {
+  listenerLogoutButton.addEventListener("click", async function() {
+    const message =
+      document.getElementById("listener-auth-message");
+
+    const { error } =
+      await supabaseClient.auth.signOut();
+
+    if (error) {
+      message.textContent = error.message;
+      return;
+    }
+
+    updateListenerAuthUI(null);
+    message.textContent = "You have signed out successfully.";
+  });
+}
+
+// Restore an existing login when the homepage opens.
+async function initializeListenerAccount() {
+  const { data, error } =
+    await supabaseClient.auth.getSession();
+
+  if (error) {
+    console.error("Could not restore listener session:", error);
+    return;
+  }
+
+  updateListenerAuthUI(data.session);
+
+  if (data.session?.user) {
+    await saveListenerProfile(data.session.user);
+  }
+}
+
+initializeListenerAccount();
+
+// Keep the account display updated when authentication changes.
+supabaseClient.auth.onAuthStateChange(
+  function(event, session) {
+    updateListenerAuthUI(session);
+  }
+);
+
+  
 // Load Shopora Music when the page opens.
 loadShoporaSongs();
 
