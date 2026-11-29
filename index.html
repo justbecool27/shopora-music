@@ -684,60 +684,131 @@
       </button>
     </div>
 
-    <div id="listener-logged-in" hidden>
 
-  <h3>My Listener Profile</h3>
+<div id="listener-logged-in" hidden>
 
-  <div style="text-align:center; margin:20px 0;">
+  <div style="
+    background:#191428;
+    border:1px solid #f4c75e;
+    border-radius:18px;
+    padding:24px 16px;
+    text-align:center;
+    margin:20px 0;
+  ">
+
+    <h2 style="color:#f4c75e; margin-bottom:8px;">
+      👑 My Shopora Profile
+    </h2>
+
+    <p style="color:#ddd; margin-bottom:20px;">
+      Your music journey starts here.
+    </p>
 
     <img
       id="listener-avatar-preview"
       src="https://placehold.co/150x150?text=Profile"
       alt="Listener profile picture"
       style="
-        width:120px;
-        height:120px;
+        width:130px;
+        height:130px;
         border-radius:50%;
         object-fit:cover;
-        border:3px solid #f4c75e;
+        border:4px solid #f4c75e;
         display:block;
-        margin:0 auto 12px;
+        margin:0 auto 15px;
       "
     >
 
-    <input
-      type="file"
-      id="listener-avatar-file"
-      accept="image/jpeg,image/png,image/webp"
-    >
+    <h3 style="color:#f4c75e;">
+      Listener Account
+    </h3>
 
+    <p id="listener-welcome"
+       style="color:white; font-size:18px;">
+    </p>
+
+    <div style="text-align:left; margin-top:25px;">
+
+      <label for="listener-edit-name"
+        style="color:white; display:block; margin-bottom:8px;">
+        Display Name
+      </label>
+
+      <input
+        type="text"
+        id="listener-edit-name"
+        placeholder="Enter your display name"
+        style="
+          width:100%;
+          padding:12px;
+          border-radius:8px;
+          box-sizing:border-box;
+          margin-bottom:15px;
+        "
+      >
+
+      <label for="listener-avatar-file"
+        style="color:white; display:block; margin-bottom:8px;">
+        Change Profile Picture
+      </label>
+
+      <input
+        type="file"
+        id="listener-avatar-file"
+        accept="image/jpeg,image/png,image/webp"
+        style="
+          width:100%;
+          color:white;
+          margin-bottom:20px;
+        "
+      >
+
+      <button
+        type="button"
+        id="listener-save-profile"
+        style="
+          width:100%;
+          padding:13px;
+          background:#f4c75e;
+          color:#100d1c;
+          border:0;
+          border-radius:8px;
+          font-weight:bold;
+          cursor:pointer;
+        "
+      >
+        💾 Save Profile
+      </button>
+
+      <p
+        id="listener-profile-message"
+        aria-live="polite"
+        style="color:#f4c75e; text-align:center;"
+      ></p>
+
+      <button
+        type="button"
+        id="listener-logout-button"
+        style="
+          width:100%;
+          padding:12px;
+          background:#302743;
+          color:white;
+          border:1px solid #f4c75e;
+          border-radius:8px;
+          margin-top:12px;
+          cursor:pointer;
+        "
+      >
+        Log Out
+      </button>
+
+    </div>
   </div>
-
-  <label for="listener-edit-name">Display Name</label>
-
-  <input
-    type="text"
-    id="listener-edit-name"
-    placeholder="Enter your display name"
-  >
-
-  <button type="button" id="listener-save-profile">
-    Save Profile
-  </button>
-
-  <p id="listener-profile-message" aria-live="polite"></p>
-
-  <p id="listener-welcome"></p>
-
-  <button type="button" id="listener-logout-button">
-    Log Out
-  </button>
 
 </div>
 
-    <p id="listener-auth-message" aria-live="polite"></p>
-
-  </div>
+    
   </section>
 
   <section class="section" id="categories">
