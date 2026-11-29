@@ -1220,10 +1220,19 @@ function renderSongCards(container, songs, emptyMessage) {
 // SHOPORA MUSIC - FAVORITE SONGS
 // ==========================================
 
-// Display saved favorite songs.
+  
+// Display saved favorite songs and update dashboard count.
 function displayFavoriteSongs() {
   const container =
     document.getElementById("favorites-list");
+
+  // Update Listener Dashboard.
+  const favoriteCount =
+    document.getElementById("dashboard-favorites");
+
+  if (favoriteCount) {
+    favoriteCount.textContent = favoriteSongIds.size;
+  }
 
   if (!container) return;
 
@@ -1237,6 +1246,7 @@ function displayFavoriteSongs() {
     "You haven't added any favorite songs yet."
   );
 }
+
 
 // Load favorites belonging to the signed-in listener.
 async function loadFavoriteSongs() {
