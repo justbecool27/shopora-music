@@ -786,19 +786,131 @@
         style="color:#f4c75e; text-align:center;"
       ></p>
 
+
+<div id="listener-logged-in" hidden>
+
+  <div style="
+    background:#191428;
+    border:1px solid #f4c75e;
+    border-radius:18px;
+    padding:24px 16px;
+    text-align:center;
+    margin:20px 0;
+  ">
+
+    <h2 style="color:#f4c75e;">
+      👑 My Shopora Profile
+    </h2>
+
+    <p style="color:#ddd;">
+      Your music journey starts here.
+    </p>
+
+    <img
+      id="listener-avatar-preview"
+      src="https://placehold.co/150x150?text=Profile"
+      alt="Listener profile picture"
+      style="
+        width:130px;
+        height:130px;
+        border-radius:50%;
+        object-fit:cover;
+        border:4px solid #f4c75e;
+        display:block;
+        margin:15px auto;
+      "
+    >
+
+    <h3 style="color:#f4c75e;">Listener Account</h3>
+    <p id="listener-welcome" style="color:white;font-size:18px;"></p>
+
+    <!-- LISTENER DASHBOARD -->
+    <div style="
+      background:#100d1c;
+      border-radius:14px;
+      padding:16px;
+      margin:25px 0;
+      text-align:left;
+    ">
+
+      <h3 style="color:#f4c75e;text-align:center;">
+        📊 My Listener Dashboard
+      </h3>
+
+      <div style="
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:12px;
+      ">
+
+        <div style="background:#282039;padding:16px;border-radius:12px;">
+          <div style="font-size:25px;">❤️</div>
+          <strong id="dashboard-favorites" style="color:#f4c75e;font-size:25px;">0</strong>
+          <p style="color:white;margin:5px 0 0;">Favorite Songs</p>
+        </div>
+
+        <div style="background:#282039;padding:16px;border-radius:12px;">
+          <div style="font-size:25px;">🎧</div>
+          <strong id="dashboard-recent" style="color:#f4c75e;font-size:25px;">0</strong>
+          <p style="color:white;margin:5px 0 0;">Recently Played</p>
+        </div>
+
+        <div style="background:#282039;padding:16px;border-radius:12px;">
+          <div style="font-size:25px;">⬇️</div>
+          <strong style="color:#f4c75e;font-size:20px;">Coming soon</strong>
+          <p style="color:white;margin:5px 0 0;">Downloads</p>
+        </div>
+
+        <div style="background:#282039;padding:16px;border-radius:12px;">
+          <div style="font-size:25px;">🟢</div>
+          <strong style="color:#f4c75e;font-size:20px;">Active</strong>
+          <p style="color:white;margin:5px 0 0;">Account Status</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- EDIT PROFILE -->
+    <div style="text-align:left;margin-top:25px;">
+
+      <h3 style="color:#f4c75e;">✏️ Edit My Profile</h3>
+
+      <label for="listener-edit-name" style="color:white;display:block;margin-bottom:8px;">
+        Display Name
+      </label>
+
+      <input
+        type="text"
+        id="listener-edit-name"
+        placeholder="Enter your display name"
+        style="width:100%;padding:12px;border-radius:8px;box-sizing:border-box;margin-bottom:15px;"
+      >
+
+      <label for="listener-avatar-file" style="color:white;display:block;margin-bottom:8px;">
+        Change Profile Picture
+      </label>
+
+      <input
+        type="file"
+        id="listener-avatar-file"
+        accept="image/jpeg,image/png,image/webp"
+        style="width:100%;color:white;margin-bottom:20px;"
+      >
+
+      <button
+        type="button"
+        id="listener-save-profile"
+        style="width:100%;padding:13px;background:#f4c75e;color:#100d1c;border:0;border-radius:8px;font-weight:bold;"
+      >
+        💾 Save Profile
+      </button>
+
+      <p id="listener-profile-message" aria-live="polite" style="color:#f4c75e;text-align:center;"></p>
+
       <button
         type="button"
         id="listener-logout-button"
-        style="
-          width:100%;
-          padding:12px;
-          background:#302743;
-          color:white;
-          border:1px solid #f4c75e;
-          border-radius:8px;
-          margin-top:12px;
-          cursor:pointer;
-        "
+        style="width:100%;padding:12px;background:#302743;color:white;border:1px solid #f4c75e;border-radius:8px;margin-top:12px;"
       >
         Log Out
       </button>
@@ -808,9 +920,7 @@
 
 </div>
 
-    
-  </section>
-
+      
   <section class="section" id="categories">
     <h2>Explore Music</h2>
     <div class="categories">
