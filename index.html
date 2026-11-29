@@ -1428,6 +1428,23 @@ if (searchForm) {
 
 // Load Shopora Music when the page opens.
 loadShoporaSongs();
+
+  // Clear recently played songs.
+const clearRecentlyPlayedButton =
+  document.getElementById("clear-recently-played");
+
+if (clearRecentlyPlayedButton) {
+  clearRecentlyPlayedButton.addEventListener("click", function() {
+    const confirmed = confirm(
+      "Are you sure you want to clear your recently played songs?"
+    );
+
+    if (!confirmed) return;
+
+    localStorage.removeItem("shoporaRecentlyPlayed");
+    displayRecentlyPlayed();
+  });
+}
 </script>
 
 </body>
