@@ -2269,6 +2269,7 @@ initializeListenerAccount();
 supabaseClient.auth.onAuthStateChange(
   function(event, session) {
     updateListenerAuthUI(session);
+    displayDownloadCount(session?.user?.id);
     loadFavoriteSongs();
 
     if (session?.user) {
