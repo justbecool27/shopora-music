@@ -937,6 +937,106 @@ async function loadShoporaSongs() {
   await loadTopArtists();
 }
 
+
+
+  // Open artist profile when picture or name is clicked.
+  if (song.artist_id) {
+    artistRow.addEventListener("click", function() {
+      const cachedArtist = allTopArtists.find(
+        item => item.artist_id === song.artist_id
+      );
+
+      openArtistProfile(
+        song.artist_id,
+        cachedArtist || {
+          artist_id: song.artist_id,
+          display_name: artistName,
+          avatar_url: song.artist?.avatar_url || null
+        }
+      );
+    });
+  }
+
+  const genre = document.createElement("p");
+  genre.textContent = song.genre || "Music";
+
+  const plays = document.createElement("p");
+  plays.className = "play-count";
+  plays.textContent =
+    "▶ " + Number(song.play_count || 0).toLocaleString() + " plays";
+
+  card.append(title, artistRow, genre, plays);
+
+  // Add Favorite button.
+const favoriteButton = document.createElement("button");
+favoriteButton.type = "button";
+favoriteButton.className = "favorite-song-button";
+favoriteButton.textContent = favoriteSongIds.has(song.id)
+  ? "❤️ Remove Favorite"
+  : "♡ Add to Favorites";
+
+favoriteButton.addEventListener("click", function() {
+  toggleFavoriteSong(song, favoriteButton);
+});
+
+card.appendChild(favoriteButton);
+
+  // Add artist profile button.
+  if (song.artist_id) {
+    const profileButton = document.createElement("button");
+    profileButton.type = "button";
+    profileButton.className = "artist-song-button";
+    profileButton.textContent = "View Artist Profile";
+
+    profileButton.addEventListener("click", function() {
+      const cachedArtist = allTopArtists.find(
+        item => item.artist_id === song.artist_id
+      );
+
+      openArtistProfile(
+        song.artist_id,
+        cachedArtist || {
+          artist_id: song.artist_id,
+          display_name: artistName,
+          avatar_url: song.artist?.avatar_url || null
+        }
+      );
+    });
+
+    card.appendChild(profileButton);
+  }
+
+  if (song.signedUrl) {
+    const player = document.createElement("audio");
+    player.controls = true;
+    player.preload = "none";
+    player.src = song.signedUrl;
+
+    let countedThisPlayback = false;
+
+    player.addEventListener("play", function() {
+      if (countedThisPlayback) return;
+      countedThisPlayback = true;
+      recordSongPlay(song, player);
+    });
+
+    player.addEventListener("ended", function() {
+      countedThisPlayback = false;
+    });
+
+    card.appendChild(player);
+
+    // Add Download Song button and track download clicks.
+const download = document.createElement("a");
+download.href = song.signedUrl;
+download.download = song.title + ".mp3";
+download.textContent = "Download Song";
+
+download.addEventListener("click", function() {
+  let count = Number(
+
+
+    
 // Create a reusable song card.
 function createSongCard(song) {
   const card = document.createElement("div");
@@ -1044,18 +1144,18 @@ function createSongCard(song) {
   card.append(title, artistRow, genre, plays);
 
   // Add Favorite button.
-const favoriteButton = document.createElement("button");
-favoriteButton.type = "button";
-favoriteButton.className = "favorite-song-button";
-favoriteButton.textContent = favoriteSongIds.has(song.id)
-  ? "❤️ Remove Favorite"
-  : "♡ Add to Favorites";
+  const favoriteButton = document.createElement("button");
+  favoriteButton.type = "button";
+  favoriteButton.className = "favorite-song-button";
+  favoriteButton.textContent = favoriteSongIds.has(song.id)
+    ? "❤️ Remove Favorite"
+    : "♡ Add to Favorites";
 
-favoriteButton.addEventListener("click", function() {
-  toggleFavoriteSong(song, favoriteButton);
-});
+  favoriteButton.addEventListener("click", function() {
+    toggleFavoriteSong(song, favoriteButton);
+  });
 
-card.appendChild(favoriteButton);
+  card.appendChild(favoriteButton);
 
   // Add artist profile button.
   if (song.artist_id) {
@@ -1102,114 +1202,46 @@ card.appendChild(favoriteButton);
 
     card.appendChild(player);
 
-    // Add Download Song button and track download clicks.
-const download = document.createElement("a");
-download.href = song.signedUrl;
-download.download = song.title + ".mp3";
-download.textContent = "Download Song";
+    // Add Download Song button.
+    const download = document.createElement("a");
+    download.href = song.signedUrl;
+    download.download = song.title + ".mp3";
+    download.textContent = "Download Song";
 
-download.addEventListener("click", function() {
-  let count = Number(
-    localStorage.getItem("shoporaDownloadCount") || 0
-  );
+    // Count downloads separately for each signed-in listener.
+    download.addEventListener("click", async function() {
+      const { data, error } =
+        await supabaseClient.auth.getUser();
 
-  count++;
+      // Allow downloads without signing in.
+      // Only signed-in listeners get a dashboard count.
+      if (error || !data.user) return;
 
-  localStorage.setItem(
-    "shoporaDownloadCount",
-    count
-  );
+      const storageKey =
+        "shoporaDownloadCount_" + data.user.id;
 
-  const downloadCount =
-    document.getElementById("dashboard-downloads");
+      let count = Number(
+        localStorage.getItem(storageKey) || 0
+      );
 
-  if (downloadCount) {
-    downloadCount.textContent = count;
+      count++;
+
+      localStorage.setItem(storageKey, count);
+
+      const downloadCount =
+        document.getElementById("dashboard-downloads");
+
+      if (downloadCount) {
+        downloadCount.textContent = count;
+      }
+    });
+
+    card.appendChild(download);
   }
-});
 
-card.appendChild(download);
-  }
   return card;
 }
 
-// Display song cards.
-function renderSongCards(container, songs, emptyMessage) {
-  container.replaceChildren();
-
-  if (songs.length === 0) {
-    const message = document.createElement("div");
-    message.className = "empty";
-    message.textContent = emptyMessage;
-    container.appendChild(message);
-    return;
-  }
-
-  songs.forEach(song => {
-    container.appendChild(createSongCard(song));
-  });
-}
-
-  
-// ==========================================
-// SHOPORA MUSIC - FAVORITE SONGS
-// ==========================================
-
-  
-// Display saved favorite songs and update dashboard count.
-function displayFavoriteSongs() {
-  const container =
-    document.getElementById("favorites-list");
-
-  // Update Listener Dashboard.
-  const favoriteCount =
-    document.getElementById("dashboard-favorites");
-
-  if (favoriteCount) {
-    favoriteCount.textContent = favoriteSongIds.size;
-  }
-
-  if (!container) return;
-
-  const favoriteSongs = allApprovedSongs.filter(
-    song => favoriteSongIds.has(song.id) && song.signedUrl
-  );
-
-  renderSongCards(
-    container,
-    favoriteSongs,
-    "You haven't added any favorite songs yet."
-  );
-}
-
-
-// Load favorites belonging to the signed-in listener.
-async function loadFavoriteSongs() {
-  const container =
-    document.getElementById("favorites-list");
-
-  const { data: sessionData, error: sessionError } =
-    await supabaseClient.auth.getSession();
-
-  if (sessionError) {
-    console.error("Favorite session error:", sessionError);
-    return;
-  }
-
-  const user = sessionData.session?.user;
-
-  if (!user) {
-    favoriteSongIds.clear();
-
-    if (container) {
-      renderSongCards(
-        container,
-        [],
-        "Sign in to see your favorite songs."
-      );
-    }
-    return;
-  }
 
   const { data, error } = await supabaseClient
     .from("favorite_songs")
