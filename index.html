@@ -2255,12 +2255,9 @@ function displayDownloadCount(userId) {
   downloadCount.textContent = count;
 }
 
-// Restore Downloads count for the current listener.
-supabaseClient.auth.getUser().then(({ data, error }) => {
-  displayDownloadCount(
-    error ? null : data?.user?.id
-  );
-});
+// Display Downloads count.
+displayDownloadCount();
+ 
 
 // Start listener account initialization.
 initializeListenerAccount();
