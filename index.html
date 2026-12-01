@@ -2233,22 +2233,34 @@ async function initializeListenerAccount() {
 }
 
   
-// Restore saved Downloads count when homepage opens.
-function displayDownloadCount() {
+// Display Downloads count for the signed-in listener.
+function displayDownloadCount(userId) {
   const downloadCount =
     document.getElementById("dashboard-downloads");
 
   if (!downloadCount) return;
 
+  if (!userId) {
+    downloadCount.textContent = 0;
+    return;
+  }
+
+  const storageKey =
+    "shoporaDownloadCount_" + userId;
+
   const count = Number(
-    localStorage.getItem("shoporaDownloadCount") || 0
+    localStorage.getItem(storageKey) || 0
   );
 
   downloadCount.textContent = count;
 }
 
-// Display saved Downloads count.
-displayDownloadCount();
+// Restore Downloads count for the current listener.
+supabaseClient.auth.getUser().then(({ data, error }) => {
+  displayDownloadCount(
+    error ? null : data?.user?.id
+  );
+});
 
 // Start listener account initialization.
 initializeListenerAccount();
