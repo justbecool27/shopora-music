@@ -1356,11 +1356,11 @@ async function recordSongPlay(song, player) {
 }
 
 
-
-// Display the 10 most recently played songs.
+// Display the 10 most recently played songs
+// and update the Listener Dashboard.
 function displayRecentlyPlayed() {
-  const container = document.getElementById("recently-played-list");
-  if (!container) return;
+  const container =
+    document.getElementById("recently-played-list");
 
   try {
     const history = JSON.parse(
@@ -1374,6 +1374,16 @@ function displayRecentlyPlayed() {
       )
       .filter(song => song && song.signedUrl);
 
+    // Update Listener Dashboard count.
+    const recentCount =
+      document.getElementById("dashboard-recent");
+
+    if (recentCount) {
+      recentCount.textContent = recentSongs.length;
+    }
+
+    if (!container) return;
+
     renderSongCards(
       container,
       recentSongs,
@@ -1382,7 +1392,11 @@ function displayRecentlyPlayed() {
 
   } catch (error) {
     console.error("Could not load listening history:", error);
-    container.textContent = "Recently played songs are unavailable.";
+
+    if (container) {
+      container.textContent =
+        "Recently played songs are unavailable.";
+    }
   }
 }
 
