@@ -1090,12 +1090,33 @@ card.appendChild(favoriteButton);
 
     card.appendChild(player);
 
-    const download = document.createElement("a");
-    download.href = song.signedUrl;
-    download.download = song.title + ".mp3";
-    download.textContent = "Download Song";
-    card.appendChild(download);
+    // Add Download Song button and track download clicks.
+const download = document.createElement("a");
+download.href = song.signedUrl;
+download.download = song.title + ".mp3";
+download.textContent = "Download Song";
+
+download.addEventListener("click", function() {
+  let count = Number(
+    localStorage.getItem("shoporaDownloadCount") || 0
+  );
+
+  count++;
+
+  localStorage.setItem(
+    "shoporaDownloadCount",
+    count
+  );
+
+  const downloadCount =
+    document.getElementById("dashboard-downloads");
+
+  if (downloadCount) {
+    downloadCount.textContent = count;
   }
+});
+
+card.appendChild(download);
 
   return card;
 }
