@@ -2189,6 +2189,24 @@ async function initializeListenerAccount() {
   }
 }
 
+  
+// Restore saved Downloads count when homepage opens.
+function displayDownloadCount() {
+  const downloadCount =
+    document.getElementById("dashboard-downloads");
+
+  if (!downloadCount) return;
+
+  const count = Number(
+    localStorage.getItem("shoporaDownloadCount") || 0
+  );
+
+  downloadCount.textContent = count;
+}
+
+// Display saved Downloads count.
+displayDownloadCount();
+
 // Start listener account initialization.
 initializeListenerAccount();
 
