@@ -877,69 +877,88 @@ let allApprovedSongs = [];
 let allTopArtists = [];
 let activeGenre = "";
 let favoriteSongIds = new Set();
+
+    
 // Load approved songs.
 async function loadShoporaSongs() {
   const songList = document.getElementById("song-list");
-  songList.textContent = "Loading approved songs...";
 
-  const { data: songs, error } = await supabaseClient
-    .from("songs")
-    .select(`
-      id,
-      title,
-      description,
-      genre,
-      storage_path,
-      cover_path,
-      created_at,
-      play_count,
-      artist_id,
-      artist:artists(display_name, avatar_url)
-    `)
-    .eq("status", "approved")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    songList.textContent = "Unable to load music. Please try again.";
-    console.error(error);
+  if (!songList) {
+    console.error("Shopora Music: song-list element not found.");
     return;
   }
 
-  allApprovedSongs = songs || [];
+  songList.textContent = "Loading approved songs...";
 
-  for (const song of allApprovedSongs) {
-    const { data: audio, error: audioError } =
-      await supabaseClient.storage
-        .from("shopora-music")
-        .createSignedUrl(song.storage_path, 3600);
+  try {
+    const { data: songs, error } = await supabaseClient
+      .from("songs")
+      .select(`
+        id,
+        title,
+        description,
+        genre,
+        storage_path,
+        cover_path,
+        created_at,
+        play_count,
+        artist_id,
+        artist:artists(display_name, avatar_url)
+      `)
+      .eq("status", "approved")
+      .order("created_at", { ascending: false });
 
-    song.signedUrl = audioError ? null : audio.signedUrl;
-    song.coverSignedUrl = null;
+    if (error) throw error;
 
-    if (song.cover_path) {
-      const { data: cover, error: coverError } =
-        await supabaseClient.storage
-          .from("shopora-music")
-          .createSignedUrl(song.cover_path, 3600);
+    allApprovedSongs = songs || [];
 
-      song.coverSignedUrl =
-        coverError ? null : cover.signedUrl;
+    for (const song of allApprovedSongs) {
+      song.signedUrl = null;
+      song.coverSignedUrl = null;
+
+      if (song.storage_path) {
+        const { data: audio, error: audioError } =
+          await supabaseClient.storage
+            .from("shopora-music")
+            .createSignedUrl(song.storage_path, 3600);
+
+        if (audioError) {
+          console.error("Audio link error:", audioError);
+        } else {
+          song.signedUrl = audio.signedUrl;
+        }
+      }
+
+      if (song.cover_path) {
+        const { data: cover, error: coverError } =
+          await supabaseClient.storage
+            .from("shopora-music")
+            .createSignedUrl(song.cover_path, 3600);
+
+        if (coverError) {
+          console.error("Cover link error:", coverError);
+        } else {
+          song.coverSignedUrl = cover.signedUrl;
+        }
+      }
+
+      song.play_count = Number(song.play_count || 0);
     }
 
-    song.play_count = Number(song.play_count || 0);
+    displayShoporaSongs(allApprovedSongs);
+    displayRecentlyPlayed();
+    displayPopularSongs();
+    displayFeaturedSongs();
+
+    await loadTopArtists();
+
+  } catch (error) {
+    console.error("Shopora Music loading error:", error);
+    songList.textContent =
+      "Unable to load music. Please refresh and try again.";
   }
-
-  displayShoporaSongs(allApprovedSongs);
-  displayRecentlyPlayed();
-  displayPopularSongs();
-  displayFeaturedSongs();
-
-  await loadTopArtists();
 }
 
-
-
-    
 // Create a reusable song card.
 function createSongCard(song) {
   const card = document.createElement("div");
