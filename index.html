@@ -2182,7 +2182,9 @@ displayDownloadCount();
  
 
 // Start listener account initialization.
+alert("Starting listener account...");
 initializeListenerAccount();
+alert("Listener account initialization passed!");
 
   // Keep the account display updated when authentication changes.
 supabaseClient.auth.onAuthStateChange(
