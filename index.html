@@ -2195,20 +2195,21 @@ function displayDownloadCount(userId) {
 displayDownloadCount();
  
 
-// Start listener account initialization.
 
-  
+ // Start listener account initialization.
 
 initializeListenerAccount()
   .then(function() {
     return "SUCCESS: Listener account initialized!";
   })
   .catch(function(error) {
-    return "ERROR: " + error.message;
+    return "ERROR: " + error.message +
+      "\nDETAILS: " + error.stack;
   })
   .then(function(result) {
     alert(result + "\nListener initialization finished.");
   });
+
 
 
   // Keep the account display updated when authentication changes.
