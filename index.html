@@ -2262,16 +2262,20 @@ displayDownloadCount();
 // Start listener account initialization.
 initializeListenerAccount();
 
-// Keep the account display updated when authentication changes.
+  // Keep the account display updated when authentication changes.
 supabaseClient.auth.onAuthStateChange(
   function(event, session) {
     updateListenerAuthUI(session);
     displayDownloadCount(session?.user?.id);
-    loadFavoriteSongs();
 
-    if (session?.user) {
-      loadListenerProfile(session.user);
-    }
+    // Run Supabase requests after the auth callback finishes.
+    setTimeout(async function() {
+      await loadFavoriteSongs();
+
+      if (session?.user) {
+        await loadListenerProfile(session.user);
+      }
+    }, 0);
   }
 );
 
