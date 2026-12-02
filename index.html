@@ -2167,25 +2167,6 @@ async function initializeListenerAccount() {
 }
 
   
-  console.log("Checking Supabase listener session...");
-
-  const { data, error } =
-    await supabaseClient.auth.getSession();
-
-  console.log("Supabase session request finished:", error, data);
-
-  if (error) {
-    console.error("Could not restore listener session:", error);
-    return;
-  }
-
-  updateListenerAuthUI(data.session);
-
-  if (data.session?.user) {
-    await saveListenerProfile(data.session.user);
-    await loadListenerProfile(data.session.user);
-  }
-}
 
   
 // Display Downloads count for the signed-in listener.
