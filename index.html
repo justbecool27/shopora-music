@@ -2139,9 +2139,34 @@ if (listenerLogoutButton) {
 }
 
 
-  // Restore an existing login when the homepage opens.
+// Restore an existing login when the homepage opens.
 async function initializeListenerAccount() {
+  const sessionCheck = supabaseClient.auth.getSession();
 
+  const timeoutCheck = new Promise(function(resolve, reject) {
+    setTimeout(function() {
+      reject(new Error("Supabase session check is taking too long."));
+    }, 10000);
+  });
+
+  const { data, error } = await Promise.race([
+    sessionCheck,
+    timeoutCheck
+  ]);
+
+  if (error) {
+    throw error;
+  }
+
+  updateListenerAuthUI(data.session);
+
+  if (data.session?.user) {
+    await saveListenerProfile(data.session.user);
+    await loadListenerProfile(data.session.user);
+  }
+}
+
+  
   console.log("Checking Supabase listener session...");
 
   const { data, error } =
