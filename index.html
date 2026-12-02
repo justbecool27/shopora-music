@@ -1167,7 +1167,26 @@ function createSongCard(song) {
 
   return card;
 }
+// Load the signed-in listener's favorite songs.
+async function loadFavoriteSongs() {
+  const container =
+    document.getElementById("favorite-song-list");
 
+  const { data: sessionData, error: sessionError } =
+    await supabaseClient.auth.getSession();
+
+  if (sessionError) {
+    console.error("Could not check listener session:", sessionError);
+    return;
+  }
+
+  const user = sessionData.session?.user;
+
+  if (!user) {
+    favoriteSongIds = new Set();
+    displayFavoriteSongs();
+    return;
+  }
 
   const { data, error } = await supabaseClient
     .from("favorite_songs")
