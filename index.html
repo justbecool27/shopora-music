@@ -2197,16 +2197,18 @@ displayDownloadCount();
 
 // Start listener account initialization.
 
-alert("Starting listener account...");
-
+  
 initializeListenerAccount()
   .then(function() {
-    alert("Listener account initialization passed!");
+    alert("SUCCESS: Listener account initialized!");
   })
   .catch(function(error) {
-    console.error("Listener account error:", error);
-    alert("Listener account error: " + error.message);
+    alert("ERROR: " + error.message);
+  })
+  .finally(function() {
+    alert("Listener initialization finished.");
   });
+
   // Keep the account display updated when authentication changes.
 supabaseClient.auth.onAuthStateChange(
   function(event, session) {
