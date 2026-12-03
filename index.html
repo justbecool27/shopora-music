@@ -864,9 +864,6 @@
   
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-alert(typeof window.supabase);
-</script>
-<script>
 const SUPABASE_URL = "https://zhkmsdsypljlhwdfcury.supabase.co";
 const SUPABASE_KEY = "sb_publishable_mu3TQraTI0MVublU16j5Kg_bxcakNPB";
 
@@ -953,6 +950,7 @@ async function loadShoporaSongs() {
     displayRecentlyPlayed();
     displayPopularSongs();
     displayFeaturedSongs();
+    displayFavoriteSongs();
 
     await loadTopArtists();
 
@@ -1168,10 +1166,49 @@ function createSongCard(song) {
 
   return card;
 }
+// Render song cards in any song-list section.
+function renderSongCards(container, songs, emptyMessage) {
+  if (!container) return;
+
+  container.replaceChildren();
+
+  if (!Array.isArray(songs) || songs.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = emptyMessage || "No songs are available yet.";
+    container.appendChild(empty);
+    return;
+  }
+
+  songs.forEach(function(song) {
+    container.appendChild(createSongCard(song));
+  });
+}
+
+// Display favorite songs and keep the listener dashboard count updated.
+function displayFavoriteSongs() {
+  const container = document.getElementById("favorites-list");
+  const favoriteCount = document.getElementById("dashboard-favorites");
+
+  const favoriteSongs = allApprovedSongs.filter(function(song) {
+    return favoriteSongIds.has(song.id);
+  });
+
+  if (favoriteCount) {
+    favoriteCount.textContent = favoriteSongIds.size;
+  }
+
+  renderSongCards(
+    container,
+    favoriteSongs,
+    "Your favorite songs will appear here."
+  );
+}
+
 // Load the signed-in listener's favorite songs.
 async function loadFavoriteSongs() {
   const container =
-    document.getElementById("favorite-song-list");
+    document.getElementById("favorites-list");
 
   const { data: sessionData, error: sessionError } =
     await supabaseClient.auth.getSession();
@@ -1690,12 +1727,35 @@ async function openArtistProfile(artistId, artistData = null) {
     "▶ " + totalPlays.toLocaleString() + " total plays";
 
   for (const song of profileSongList) {
-    const { data: audio, error: audioError } =
-      await supabaseClient.storage
-        .from("shopora-music")
-        .createSignedUrl(song.storage_path, 3600);
+    song.signedUrl = null;
+    song.coverSignedUrl = null;
 
-    song.signedUrl = audioError ? null : audio.signedUrl;
+    if (song.storage_path) {
+      const { data: audio, error: audioError } =
+        await supabaseClient.storage
+          .from("shopora-music")
+          .createSignedUrl(song.storage_path, 3600);
+
+      if (!audioError && audio) {
+        song.signedUrl = audio.signedUrl;
+      } else if (audioError) {
+        console.error("Artist song audio link error:", audioError);
+      }
+    }
+
+    if (song.cover_path) {
+      const { data: cover, error: coverError } =
+        await supabaseClient.storage
+          .from("shopora-music")
+          .createSignedUrl(song.cover_path, 3600);
+
+      if (!coverError && cover) {
+        song.coverSignedUrl = cover.signedUrl;
+      } else if (coverError) {
+        console.error("Artist song cover link error:", coverError);
+      }
+    }
+
     song.play_count = Number(song.play_count || 0);
   }
 
@@ -2179,11 +2239,14 @@ async function initializeListenerAccount() {
   }
 
   updateListenerAuthUI(data.session);
+  displayDownloadCount(data.session?.user?.id);
 
   if (data.session?.user) {
     await saveListenerProfile(data.session.user);
     await loadListenerProfile(data.session.user);
   }
+
+  await loadFavoriteSongs();
 }
 
   
@@ -2250,7 +2313,6 @@ supabaseClient.auth.onAuthStateChange(
 );
 
 // Load Shopora Music when the page opens.
-  alert("About to load Shopora songs!");
 loadShoporaSongs();
 
 
@@ -2272,9 +2334,6 @@ if (clearRecentlyPlayedButton) {
 }
 </script>
 
-  <script>
-alert("Shopora JavaScript is running!");
-  </script>
 </body>
 </html>
 
